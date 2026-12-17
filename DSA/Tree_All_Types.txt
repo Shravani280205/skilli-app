@@ -1,0 +1,678 @@
+# Data Structures & Algorithms (DSA) Learning Notes
+## Binary Search Tree (BST) and AVL Tree
+
+**Purpose:** MCA DSA learning, practical understanding, and exam preparation  
+**Level:** Beginner-friendly  
+**Examples:** Numbers, words/strings, and real-world situations
+
+---
+
+## 1. What is a Tree?
+
+A **tree** is a non-linear data structure used to organize data in a hierarchy.
+
+A tree contains:
+- **Node:** A place where data is stored.
+- **Root:** The topmost node.
+- **Parent:** A node that has one or more child nodes.
+- **Child:** A node connected below another node.
+- **Leaf:** A node with no children.
+- **Subtree:** A smaller tree inside a larger tree.
+
+Example:
+
+```text
+          A          <- Root
+         / \
+        B   C        <- Children of A
+       / \
+      D   E          <- Leaf nodes: C, D, E
+```
+
+### Real-world example: Family tree
+
+A family tree shows relationships between grandparents, parents, and children. The top person is the root, and people below them are connected as descendants.
+
+A computer folder structure is another example:
+
+```text
+            Documents
+            /       \
+        College     Personal
+        /    \         \
+     Notes  Projects   Photos
+```
+
+---
+
+## 2. What is a Binary Tree?
+
+A **Binary Tree** is a tree in which each node can have at most two children:
+
+- Left child
+- Right child
+
+Example:
+
+```text
+          50
+         /  \
+       30    70
+      / \      \
+    20  40      90
+```
+
+A node can have zero, one, or two children—but never more than two.
+
+---
+
+## 3. What is a Binary Search Tree (BST)?
+
+A **Binary Search Tree** is a binary tree that follows an ordering rule:
+
+- Values smaller than a node go to its left subtree.
+- Values greater than a node go to its right subtree.
+
+Example:
+
+Insert these numbers:
+
+```text
+50, 30, 70, 20, 40, 60, 80
+```
+
+Final BST:
+
+```text
+          50
+         /  \
+       30    70
+      / \    / \
+    20  40  60  80
+```
+
+### How insertion works
+
+Insert `40`:
+
+1. Compare 40 with 50.
+2. `40 < 50`, so move left to 30.
+3. Compare 40 with 30.
+4. `40 > 30`, so move right.
+5. The right position is empty. Insert 40 there.
+
+**Important:** Compare the new value with every node along the path. Do not compare only with the root.
+
+### Real-world example: A sorted contact directory
+
+Imagine organizing names in a directory using alphabetical order. Each comparison tells you whether to search the left or right side. A BST uses a similar idea to place and find values.
+
+A BST can make searching efficient when it is reasonably balanced. However, an ordinary BST can become skewed if values are inserted in sorted order.
+
+---
+
+## 4. BST Examples Using Different Data
+
+The BST ordering rule can be used with different kinds of comparable data.
+
+### Example A: Numbers
+
+Insert:
+
+```text
+40, 20, 60, 10, 30
+```
+
+```text
+        40
+       /  \
+     20    60
+    / \
+   10  30
+```
+
+### Example B: Words / Strings
+
+Compare complete words in dictionary order.
+
+Insert:
+
+```text
+SUN, MOON, STAR
+```
+
+- `MOON < SUN` → move left.
+- `STAR < SUN` because `T` comes before `U`.
+- `STAR > MOON` because `S` comes after `M`.
+
+```text
+       SUN
+      /
+    MOON
+       \
+       STAR
+```
+
+### Example C: Student roll numbers
+
+Suppose student roll numbers are:
+
+```text
+25, 12, 35, 8, 18
+```
+
+A BST can organize the roll numbers:
+
+```text
+        25
+       /  \
+     12    35
+    / \
+   8  18
+```
+
+This can help demonstrate searching for a roll number.
+
+### Example D: Product IDs
+
+Insert product IDs:
+
+```text
+500, 300, 700, 200, 400
+```
+
+```text
+        500
+       /   \
+     300   700
+    / \
+   200 400
+```
+
+The same comparison rule applies to numeric IDs.
+
+---
+
+## 5. What is an AVL Tree?
+
+An **AVL Tree** is a self-balancing Binary Search Tree.
+
+It follows all BST ordering rules, but it also checks whether the tree is balanced after insertion or deletion.
+
+The balance factor of every node must be:
+
+```text
+-1, 0, or +1
+```
+
+### Balance Factor formula
+
+```text
+BF = Height of Left Subtree - Height of Right Subtree
+```
+
+For these notes, use:
+- Height of an empty subtree = 0
+- Height of a leaf node = 1
+
+Examples:
+
+| Left height | Right height | Balance factor |
+|---:|---:|---:|
+| 2 | 1 | +1 |
+| 2 | 2 | 0 |
+| 1 | 2 | -1 |
+| 3 | 1 | +2 (unbalanced) |
+
+If a node has BF `+2` or `-2`, it is unbalanced and needs rebalancing.
+
+---
+
+## 6. Why Do We Need an AVL Tree?
+
+Consider inserting sorted numbers into an ordinary BST:
+
+```text
+10, 20, 30, 40, 50
+```
+
+The BST becomes skewed:
+
+```text
+10
+  \
+   20
+     \
+      30
+        \
+         40
+           \
+            50
+```
+
+This looks like a linked list. Searching may take a long time.
+
+An AVL tree performs rotations to keep the tree balanced, helping search, insertion, and deletion remain efficient.
+
+### Real-world analogy: Keeping books balanced on shelves
+
+Imagine arranging books so that one side of a shelf does not become much taller than the other. An AVL tree similarly keeps the heights of left and right subtrees close. This is an analogy for balance, not a literal way a library stores books.
+
+---
+
+## 7. Four Types of AVL Rotations
+
+There are four imbalance cases.
+
+| Case | Where insertion happens | Rotation |
+|---|---|---|
+| LL | Left subtree of the left child | Right rotation |
+| RR | Right subtree of the right child | Left rotation |
+| LR | Right subtree of the left child | Left rotation, then right rotation |
+| RL | Left subtree of the right child | Right rotation, then left rotation |
+
+### 7.1 LL Case — Right Rotation
+
+Insert:
+
+```text
+30, 20, 10
+```
+
+Before rotation:
+
+```text
+      30
+     /
+    20
+   /
+  10
+```
+
+This is a Left-Left case. Perform a right rotation at 30.
+
+After rotation:
+
+```text
+      20
+     /  \
+   10    30
+```
+
+### 7.2 RR Case — Left Rotation
+
+Insert:
+
+```text
+10, 20, 30
+```
+
+Before rotation:
+
+```text
+  10
+    \
+     20
+       \
+        30
+```
+
+This is a Right-Right case. Perform a left rotation at 10.
+
+After rotation:
+
+```text
+      20
+     /  \
+   10    30
+```
+
+### 7.3 LR Case — Left Rotation, then Right Rotation
+
+Insert:
+
+```text
+30, 10, 20
+```
+
+Before rotation:
+
+```text
+      30
+     /
+    10
+      \
+       20
+```
+
+First, perform a left rotation at 10:
+
+```text
+      30
+     /
+    20
+   /
+  10
+```
+
+Then, perform a right rotation at 30:
+
+```text
+      20
+     /  \
+   10    30
+```
+
+### 7.4 RL Case — Right Rotation, then Left Rotation
+
+Insert:
+
+```text
+10, 30, 20
+```
+
+Before rotation:
+
+```text
+  10
+    \
+     30
+    /
+   20
+```
+
+First, perform a right rotation at 30:
+
+```text
+  10
+    \
+     20
+       \
+        30
+```
+
+Then, perform a left rotation at 10:
+
+```text
+      20
+     /  \
+   10    30
+```
+
+### Quick memory trick
+
+- LL → Right rotation
+- RR → Left rotation
+- LR → Left, then Right
+- RL → Right, then Left
+
+---
+
+## 8. Complete AVL Example Using Numbers
+
+Insert:
+
+```text
+40, 20, 60, 10, 30, 5
+```
+
+### Insert the first five numbers
+
+```text
+          40
+         /  \
+       20    60
+      / \
+    10  30
+```
+
+### Insert 5
+
+Compare:
+- `5 < 40` → left.
+- `5 < 20` → left.
+- `5 < 10` → left.
+
+Before balancing:
+
+```text
+          40
+         /  \
+       20    60
+      / \
+    10  30
+   /
+  5
+```
+
+At node 40, BF is `+2`. Its left child 20 has BF `+1`. This is an LL case.
+
+Perform a right rotation at 40.
+
+### Final AVL tree
+
+```text
+          20
+         /  \
+       10    40
+      /     /  \
+     5     30   60
+```
+
+The tree is balanced.
+
+---
+
+## 9. Complete AVL Example Using Words / Strings
+
+Insert:
+
+```text
+SUN, MOON, STAR, SKY, EARTH
+```
+
+Compare complete words alphabetically at every node.
+
+### Step 1: Insert SUN
+
+```text
+SUN
+```
+
+### Step 2: Insert MOON
+
+`MOON < SUN`, so it goes left.
+
+```text
+    SUN
+   /
+ MOON
+```
+
+### Step 3: Insert STAR
+
+- `STAR < SUN` → left.
+- `STAR > MOON` → right.
+
+```text
+      SUN
+     /
+   MOON
+      \
+      STAR
+```
+
+This creates an LR imbalance at SUN.
+
+Perform:
+1. Left rotation at MOON.
+2. Right rotation at SUN.
+
+After rebalancing:
+
+```text
+       STAR
+      /    \
+   MOON    SUN
+```
+
+### Step 4: Insert SKY
+
+- `SKY < STAR` → left.
+- `SKY > MOON` → right.
+
+```text
+       STAR
+      /    \
+   MOON    SUN
+      \
+      SKY
+```
+
+### Step 5: Insert EARTH
+
+- `EARTH < STAR` → left.
+- `EARTH < MOON` → left.
+
+```text
+          STAR
+         /    \
+      MOON     SUN
+      /  \
+   EARTH  SKY
+```
+
+### Final balance factors
+
+| Node | Balance factor |
+|---|---:|
+| EARTH | 0 |
+| SKY | 0 |
+| MOON | 0 |
+| SUN | 0 |
+| STAR | +1 |
+
+All balance factors are between `-1` and `+1`. No further rotation is needed.
+
+### Important learning point
+
+When inserting `SKY`, comparing it only with `SUN` is not enough:
+
+```text
+SKY < STAR  → LEFT
+SKY > MOON  → RIGHT
+```
+
+That is why SKY becomes the right child of MOON. It is smaller than STAR but greater than MOON.
+
+---
+
+## 10. Real-World Uses and Analogies
+
+These examples help connect tree concepts to familiar situations.
+
+| Situation | How it relates to trees |
+|---|---|
+| Computer folders | A folder can contain subfolders, creating a hierarchy. |
+| Family tree | Shows parent-child relationships. |
+| Organization chart | Shows managers and the people or teams below them. |
+| Dictionary | Words are arranged alphabetically; this helps explain string comparisons. |
+| Student records | Roll numbers can be used as keys in a search tree. |
+| Product inventory | Product IDs can be organized for searching. |
+| Phone contacts | Names can be compared alphabetically to explain ordered searching. |
+
+**Note:** These are learning analogies or possible applications. Real applications may use other data structures, databases, or indexing methods rather than a simple AVL tree.
+
+---
+
+## 11. BST vs AVL Tree
+
+| Feature | BST | AVL Tree |
+|---|---|---|
+| Full form | Binary Search Tree | Adelson-Velsky and Landis Tree |
+| Ordering rule | Smaller left, greater right | Same as BST |
+| Self-balancing | No | Yes |
+| Rotations | Not required | Used when unbalanced |
+| Worst-case search | O(n) | O(log n) |
+| Search in a balanced tree | O(log n) | O(log n) |
+| Insertion | O(n) worst case | O(log n) |
+| Deletion | O(n) worst case | O(log n) |
+
+For an AVL tree, search, insertion, and deletion are O(log n) in the worst case. A normal BST can become skewed and take O(n).
+
+---
+
+## 12. Tree Traversal Basics
+
+Traversal means visiting every node in a tree.
+
+Use this tree:
+
+```text
+        40
+       /  \
+     20    60
+    / \    / \
+   10 30  50 70
+```
+
+| Traversal | Rule | Output |
+|---|---|---|
+| Inorder | Left → Root → Right | 10, 20, 30, 40, 50, 60, 70 |
+| Preorder | Root → Left → Right | 40, 20, 10, 30, 60, 50, 70 |
+| Postorder | Left → Right → Root | 10, 30, 20, 50, 70, 60, 40 |
+
+**Exam tip:** Inorder traversal of a BST gives values in sorted order.
+
+---
+
+## 13. Practice Questions
+
+Try drawing the tree after every insertion. Check the balance factor and identify rotations.
+
+### A. Basic BST practice
+
+1. Insert: `40, 20, 60, 10, 30`
+2. Insert: `50, 25, 75, 10, 35, 60, 90`
+3. Insert words: `CAT, DOG, BAT, ANT`
+4. Insert student roll numbers: `25, 12, 35, 8, 18`
+
+### B. AVL rotation practice
+
+5. Insert: `30, 20, 10` — identify the rotation.
+6. Insert: `10, 20, 30` — identify the rotation.
+7. Insert: `30, 10, 20` — identify the rotation.
+8. Insert: `10, 30, 20` — identify the rotation.
+9. Insert: `40, 20, 60, 10, 30, 5` — draw the final AVL tree.
+
+### C. String-based AVL practice
+
+10. Insert: `SUN, MOON, STAR, SKY, EARTH`.
+11. Insert: `APPLE, BAT, CAT`.
+12. Insert: `DOG, CAT, BAT, ANT`.
+13. Insert: `MANGO, GRAPES, ORANGE, BANANA`.
+14. Insert: `PUNE, MUMBAI, NASHIK, DELHI, KOLHAPUR, NAGPUR`.
+
+### D. Real-world scenario questions
+
+15. A college stores student records using roll numbers as keys. Show how a BST can organize roll numbers `25, 12, 35, 8, 18`.
+16. A shop stores product IDs `500, 300, 700, 200, 400`. Draw the BST.
+17. A contact directory compares names alphabetically. Insert `RIYA, AMAN, KIRAN, DEEPA` into a BST.
+18. Explain why a self-balancing tree is useful when data arrives in sorted order.
+
+---
+
+## 14. Exam Preparation: Important Points to Remember
+
+1. A tree is a non-linear hierarchical data structure.
+2. A binary tree has at most two children per node.
+3. A BST stores smaller values on the left and greater values on the right.
+4. An AVL tree is a self-balancing BST.
+5. Balance factor = height(left subtree) − height(right subtree).
+6. Valid AVL balance factors are `-1`, `0`, and `+1`.
+7. LL uses right rotation.
+8. RR uses left rotation.
+9. LR uses left rotation followed by right rotation.
+10. RL uses right rotation followed by left rotation.
+11. Inorder traversal of a BST gives sorted output.
+12. AVL search, insertion, and deletion have O(log n) worst-case time complexity.
