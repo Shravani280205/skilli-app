@@ -1,0 +1,1063 @@
+Complete DSA Guide -- Data Structures and Algorithms
+Simple English | Algorithms | Python Examples | Real-World
+Examples
+This guide explains the major data structures and algorithms from
+beginner to advanced level. It is written in Markdown (`.md`), so
+headings, code blocks, lists, and tables should display correctly on
+GitHub.
+---
+1. What is DSA?
+DSA stands for Data Structures and Algorithms.
+Data Structure: A way to store and organize data.
+Algorithm: A step-by-step method for solving a problem.
+Real-world example: Library
+Imagine a library with 1,000 books.
+Data structure: How books are arranged on shelves.
+Algorithm: The steps you follow to find a particular book.
+Organizing books alphabetically makes searching easier. Computers use
+the same idea to store and process information efficiently.
+---
+2. Types of Data Structures
+Data structures are commonly divided into two main categories.
+``` text
+                 DATA STRUCTURES
+                        |
+             -----------------------
+             |                     |
+           Linear               Non-Linear
+             |                     |
+     -----------------       --------------
+     |   |   |   |           |            |
+   Array Stack Queue       Tree         Graph
+         Linked List
+```
+Linear: Elements are arranged sequentially.
+Non-linear: Elements are arranged hierarchically or through
+connections.
+PART A: LINEAR DATA STRUCTURES
+3. Array
+Meaning: An array is a collection of elements arranged in a
+sequence. Each element can be accessed using an index.
+Real-world example
+Think of five numbered seats in a classroom. Each seat has a position,
+just like each array element has an index.
+``` text
+Index:    0     1     2     3     4
+        [10]  [20]  [30]  [40]  [50]
+```
+Python lists are commonly used to work with array-like collections.
+Python example
+``` python
+arr = [10, 20, 30, 40, 50]
+
+print(arr[0])  # 10
+print(arr[2])  # 30
+```
+Main operations
+Operation   Meaning
+---
+Traversal   Visit each element
+Insertion   Add an element
+Deletion    Remove an element
+Searching   Find an element
+Updating    Change an element
+Algorithm: Traversal
+Start.
+Take an array.
+Start from index `0`.
+Print the current element.
+Move to the next index.
+Repeat until all elements have been visited.
+Stop.
+``` python
+arr = [10, 20, 30, 40]
+
+for i in range(len(arr)):
+    print(arr[i])
+```
+Time complexity
+Operation                   Typical complexity
+---
+Access by index                           O(1)
+Search (unsorted array)                   O(n)
+Insert at end                   O(1) amortized
+Insert at beginning                       O(n)
+Delete from beginning                     O(n)
+---
+4. Linked List
+Meaning: A linked list is a collection of nodes. Each node stores
+data and a reference to another node.
+Unlike an array, linked-list nodes do not need to be stored next to each
+other in memory.
+Real-world example
+Imagine a treasure hunt. Each clue tells you where to find the next
+clue. A linked list works in a similar way: each node points to the next
+node.
+``` text
+Head
+ |
+ v
+[10 | next] -> [20 | next] -> [30 | next] -> None
+```
+A node contains: - Data: The value stored in the node. - Next: A
+reference to the next node.
+Types of linked lists
+A. Singly Linked List (SLL)
+Each node points to the next node.
+``` text
+Head
+ |
+ v
+10 -> 20 -> 30 -> 40 -> None
+```
+Real-world example: A simple playlist where you move from one song to
+the next.
+B. Doubly Linked List (DLL)
+Each node has a previous reference and a next reference.
+``` text
+None <- 10 <-> 20 <-> 30 <-> 40 -> None
+```
+Real-world example: Browser navigation using Back and Forward buttons.
+C. Circular Singly Linked List (CSLL)
+The last node points back to the first node.
+``` text
+       +-----------------------+
+       |                       |
+       v                       |
+      10 -> 20 -> 30 -> 40 ----+
+```
+Real-world example: Players taking turns in a repeating game.
+D. Circular Doubly Linked List (CDLL)
+Each node has previous and next references. The last node connects to
+the first node, and the first node connects back to the last node.
+``` text
+       +--------------------------------+
+       |                                |
+       v                                |
+      10 <-> 20 <-> 30 <-> 40
+       ^                                |
+       +--------------------------------+
+```
+Real-world example: A playlist that can move forward and backward
+continuously.
+Common linked-list operations
+Insert at the beginning.
+Insert at the end.
+Insert at a given position.
+Delete from the beginning.
+Delete from the end.
+Delete from a given position.
+Search for a value.
+Traverse or display the list.
+Algorithm: Insert at the beginning (SLL)
+Suppose the list is:
+``` text
+10 -> 20 -> 30 -> None
+```
+We want to insert `5`.
+Create a new node containing `5`.
+Set `new_node.next` to the current head.
+Update `head` to point to the new node.
+Stop.
+Result:
+``` text
+5 -> 10 -> 20 -> 30 -> None
+```
+Python example
+``` python
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+class SLL:
+    def __init__(self):
+        self.head = None
+
+    def insert_beginning(self, data):
+        new_node = Node(data)
+        new_node.next = self.head
+        self.head = new_node
+
+    def display(self):
+        temp = self.head
+
+        while temp is not None:
+            print(temp.data, end=" -> ")
+            temp = temp.next
+
+        print("None")
+
+
+obj = SLL()
+obj.insert_beginning(30)
+obj.insert_beginning(20)
+obj.insert_beginning(10)
+
+obj.display()
+```
+Output:
+``` text
+10 -> 20 -> 30 -> None
+```
+Time complexity
+Operation                                  Complexity
+---
+Insert at beginning                              O(1)
+Insert at end           O(n) without a tail reference
+Delete at beginning                              O(1)
+Search                                           O(n)
+Traversal                                        O(n)
+---
+5. Stack
+Meaning: A stack follows LIFO (Last In, First Out). The last
+element inserted is the first one removed.
+Real-world example
+Think of a stack of plates. You place a new plate on top and normally
+remove the top plate first.
+``` text
+       +------+
+       |  30  | <- TOP
+       +------+
+       |  20  |
+       +------+
+       |  10  |
+       +------+
+```
+Stack operations
+Operation   Meaning
+---
+Push        Insert an element at the top
+Pop         Remove the top element
+Peek        View the top element
+isEmpty     Check whether the stack is empty
+Algorithm: PUSH
+Check whether the stack is full if it has a fixed capacity.
+Add the new element at the top.
+Update the top position.
+Stop.
+Algorithm: POP
+Check whether the stack is empty.
+Read the top element.
+Remove the top element.
+Update the top position.
+Return the removed element.
+Python example
+``` python
+stack = []
+
+# PUSH
+stack.append(10)
+stack.append(20)
+stack.append(30)
+print(stack)
+
+# POP
+removed = stack.pop()
+print("Removed:", removed)
+
+# PEEK
+print("Top:", stack[-1])
+```
+Output:
+``` text
+[10, 20, 30]
+Removed: 30
+Top: 20
+```
+Applications
+Undo and redo operations.
+Browser Back operation.
+Function calls and recursion.
+Expression evaluation.
+Checking balanced parentheses.
+Time complexity
+Operation         Complexity
+---
+Push          O(1) amortized
+Pop                     O(1)
+Peek                    O(1)
+Search                  O(n)
+---
+6. Queue
+Meaning: A queue follows FIFO (First In, First Out). The first
+element inserted is the first one removed.
+Real-world example
+Think of people waiting in a ticket counter line. The person who arrives
+first is served first.
+``` text
+FRONT                         REAR
+  |                             |
+  v                             v
+[10] -> [20] -> [30] -> [40]
+```
+Queue operations
+Operation   Meaning
+---
+Enqueue     Insert an element at the rear
+Dequeue     Remove an element from the front
+Front       View the first element
+Rear        View the last element
+isEmpty     Check whether the queue is empty
+Algorithm: ENQUEUE
+Check whether the queue is full if it has a fixed capacity.
+Insert the element at the rear.
+Update the rear position.
+Stop.
+Algorithm: DEQUEUE
+Check whether the queue is empty.
+Remove the front element.
+Update the front position.
+Return the removed element.
+Python example
+Use `deque` for an efficient queue.
+``` python
+from collections import deque
+
+q = deque()
+
+# ENQUEUE
+q.append(10)
+q.append(20)
+q.append(30)
+print(q)
+
+# DEQUEUE
+removed = q.popleft()
+print("Removed:", removed)
+print(q)
+```
+Output:
+``` text
+deque([10, 20, 30])
+Removed: 10
+deque([20, 30])
+```
+Types of queue
+Simple Queue
+Circular Queue
+Priority Queue
+Double Ended Queue (Deque)
+Applications
+Printer job management.
+Customer service systems.
+CPU scheduling.
+Network request processing.
+Task scheduling.
+Time complexity
+Operation     Complexity using deque
+---
+Enqueue                         O(1)
+Dequeue                         O(1)
+Front                           O(1)
+Search                          O(n)
+---
+PART B: NON-LINEAR DATA STRUCTURES
+7. Tree
+Meaning: A tree is a hierarchical data structure made of nodes
+connected by edges.
+Real-world example: Family tree
+``` text
+          Grandfather
+               |
+          -----------
+          |         |
+        Father     Uncle
+          |
+       --------
+       |      |
+     Child  Child
+```
+Tree terminology
+---
+Term                                Meaning
+---
+Root                                Top or starting node
+Parent                              A node that has child nodes
+Child                               A node connected below another node
+Leaf                                A node with no children
+Edge                                Connection between two nodes
+Height                              Number of edges on the longest
+downward path from a node to a leaf
+Binary Tree
+A binary tree is a tree in which each node can have at most two
+children.
+``` text
+           10
+          /  \
+         20   30
+        /  \
+       40   50
+```
+Binary Search Tree (BST)
+A Binary Search Tree is a binary tree that follows this ordering rule:
+Values smaller than a node go to its left.
+Values larger than a node go to its right.
+Example: Insert `50, 30, 70, 20, 40, 60, 80`.
+``` text
+             50
+           /    \
+         30      70
+        /  \    /  \
+       20  40  60  80
+```
+Important: When inserting a value, compare it with the root first.
+Continue comparing at each node until you find an empty position.
+Algorithm: BST insertion
+To insert `40`:
+Start at the root (`50`).
+Compare `40` with `50`. Since `40 < 50`, move left.
+Compare `40` with `30`. Since `40 > 30`, move right.
+The right position of `30` is empty.
+Insert `40` there.
+Python example: BST insertion
+``` python
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+
+def insert(root, data):
+    if root is None:
+        return Node(data)
+
+    if data < root.data:
+        root.left = insert(root.left, data)
+    elif data > root.data:
+        root.right = insert(root.right, data)
+
+    return root
+
+
+root = None
+values = [50, 30, 70, 20, 40, 60, 80]
+
+for value in values:
+    root = insert(root, value)
+```
+Tree traversal algorithms
+1. Inorder (Left -> Root -> Right)
+Visit the left subtree.
+Visit the root.
+Visit the right subtree.
+For the example BST:
+``` text
+20, 30, 40, 50, 60, 70, 80
+```
+2. Preorder (Root -> Left -> Right)
+``` text
+50, 30, 20, 40, 70, 60, 80
+```
+Order: 1. Visit the root. 2. Visit the left subtree. 3. Visit the right
+subtree.
+3. Postorder (Left -> Right -> Root)
+``` text
+20, 40, 30, 60, 80, 70, 50
+```
+Order: 1. Visit the left subtree. 2. Visit the right subtree. 3. Visit
+the root.
+4. Level Order
+Visits nodes level by level. It uses a queue.
+``` text
+50, 30, 70, 20, 40, 60, 80
+```
+Types of trees
+---
+Tree                                Meaning
+---
+Binary Tree                         Each node has at most two children
+BST                                 Left values are smaller and right
+values are larger
+AVL Tree                            Self-balancing Binary Search Tree
+Red-Black Tree                      Self-balancing binary search tree
+using colour rules
+Heap                                Complete binary tree following heap
+order
+B-Tree                              Balanced multiway search tree
+Trie                                Tree used for prefix-based
+searching
+Applications
+File and folder systems.
+Database indexing.
+Organization charts.
+Searching and sorting.
+Autocomplete systems.
+---
+8. Heap
+Meaning: A heap is a complete binary tree that follows a specific
+ordering rule.
+A. Max Heap
+Every parent is greater than or equal to its children.
+``` text
+          90
+         /  \
+        70   60
+       /  \
+      40   50
+```
+The largest element is at the root.
+B. Min Heap
+Every parent is smaller than or equal to its children.
+``` text
+          10
+         /  \
+        20   30
+       /  \
+      40   50
+```
+The smallest element is at the root.
+Real-world example
+In a hospital emergency room, patients may be treated according to
+urgency. A priority queue can help process the highest-priority case
+first.
+Algorithm: Insert into a Max Heap
+Insert the new element at the next available position.
+Compare it with its parent.
+If the new element is greater, swap them.
+Repeat until the heap property is satisfied or the element reaches
+the root.
+Stop.
+Heap operations and complexity
+Operation       Complexity
+---
+Insert            O(log n)
+Delete root       O(log n)
+Peek root             O(1)
+Build heap            O(n)
+Applications
+Priority queues.
+CPU and task scheduling.
+Heap Sort.
+Finding the largest or smallest items.
+---
+9. Graph
+Meaning: A graph is a collection of vertices (nodes) connected by
+edges.
+Real-world example: Maps
+Imagine travelling between Pune and Mumbai.
+Pune and Mumbai are vertices.
+The road is an edge.
+Distance or travel cost can be an edge weight.
+``` text
+       Pune
+      /    \
+     /      \
+  Mumbai   Nashik
+     \      /
+      \    /
+       Goa
+```
+Types of graphs
+1. Undirected Graph: Connections work in both directions.
+``` text
+A -------- B
+```
+2. Directed Graph: Connections have a direction.
+``` text
+A ------> B
+```
+3. Weighted Graph: Edges have values such as distance or cost.
+``` text
+A ----10---- B
+```
+4. Unweighted Graph: Edges do not have assigned weights.
+Graph representation
+A. Adjacency Matrix
+A matrix uses `1` to show a connection and `0` to show no connection in
+this example.
+``` text
+    A  B  C
+A   0  1  1
+B   1  0  0
+C   1  0  0
+```
+B. Adjacency List
+``` python
+graph = {
+    "A": ["B", "C"],
+    "B": ["A"],
+    "C": ["A"]
+}
+```
+Important graph algorithms
+1. BFS (Breadth-First Search)
+BFS visits nodes level by level. It uses a queue.
+Real-world example: Finding people who are one connection away, then two
+connections away, in a social network.
+Algorithm:
+Create an empty queue.
+Add the starting node to the queue.
+Mark the starting node as visited.
+Remove a node from the front of the queue.
+Visit each unvisited neighbour and add it to the queue.
+Repeat until the queue is empty.
+2. DFS (Depth-First Search)
+DFS follows one path as deeply as possible before backtracking. It uses
+a stack or recursion.
+Real-world example: Exploring paths through a maze.
+Algorithm:
+Start at a node.
+Mark it as visited.
+Visit an unvisited neighbour.
+Continue deeper while an unvisited neighbour exists.
+If no unvisited neighbour exists, backtrack.
+Repeat until all reachable nodes are visited.
+Other graph algorithms
+---
+Algorithm                           Purpose
+---
+BFS                                 Level-wise traversal
+DFS                                 Depth-wise traversal
+Dijkstra                            Shortest paths with non-negative
+edge weights
+Bellman-Ford                        Shortest paths; supports negative
+edges if there is no reachable
+negative cycle
+Prim's                              Minimum Spanning Tree
+Kruskal's                           Minimum Spanning Tree
+Floyd-Warshall                      Shortest paths between all pairs of
+vertices
+Applications
+Google Maps and route planning.
+Social networks.
+Computer networks.
+Flight routes.
+Recommendation systems.
+---
+PART C: OTHER IMPORTANT DATA STRUCTURES
+10. Hash Table
+Meaning: A hash table stores information as key-value pairs. A hash
+function helps determine where a key's value should be stored.
+Real-world example: Mobile contacts
+Name (Key)   Phone number (Value)
+---
+Rahul        9876543210
+Amit         8765432109
+Priya        7654321098
+You search for a name and retrieve its phone number.
+Python example
+Python dictionaries use hash-table techniques.
+``` python
+student = {
+    "name": "Rahul",
+    "age": 21,
+    "course": "MCA"
+}
+
+print(student["name"])
+print(student["course"])
+```
+Output:
+``` text
+Rahul
+MCA
+```
+Main operations
+Insert a key-value pair.
+Search for a key.
+Delete a key.
+Update a value.
+Average time complexity
+Operation     Average complexity
+---
+Insert                      O(1)
+Search                      O(1)
+Delete                      O(1)
+Worst-case performance can be O(n).
+Collision
+A collision happens when two different keys produce the same hash-table
+index.
+Common collision-handling methods:
+Separate Chaining.
+Open Addressing:
+Linear Probing.
+Quadratic Probing.
+Double Hashing.
+---
+11. Trie
+Meaning: A Trie is a tree-based data structure used to store and
+search words, especially words with common prefixes.
+Real-world example
+When you type `APP` into a search box, suggestions may include:
+APPLE
+APPLICATION
+APPROACH
+A Trie organizes words by their shared prefixes.
+Simplified example:
+``` text
+          Root
+           |
+           A
+           |
+           P
+           |
+           P
+          / \
+         L   R
+         |   |
+         E   O
+             |
+             A
+             |
+             C
+             |
+             H
+```
+Operations
+Insert a word.
+Search for a word.
+Search for a prefix.
+Delete a word.
+If `L` is the length of the word:
+Operation         Typical complexity
+---
+Insert                          O(L)
+Search                          O(L)
+Prefix search                   O(L)
+Applications
+Autocomplete.
+Dictionary applications.
+Spell checking.
+Prefix searching.
+---
+12. Disjoint Set (Union-Find)
+Meaning: Disjoint Set manages separate groups of elements. It helps
+determine whether two elements belong to the same group and can combine
+groups.
+Real-world example
+Imagine students divided into project teams.
+``` text
+Team 1: 10, 20, 30
+Team 2: 40, 50
+Team 3: 60, 70
+```
+You may need to check whether two students belong to the same team.
+Main operations
+Find: Identifies the representative of an element's group.
+Union: Combines two groups.
+Applications
+Network connectivity.
+Connected components.
+Kruskal's Minimum Spanning Tree algorithm.
+With path compression and union by rank or size, operations are nearly
+O(1) amortized.
+---
+PART D: IMPORTANT ALGORITHMS
+13. Searching Algorithms
+Searching means finding a particular value in a collection.
+A. Linear Search
+Linear Search checks elements one by one.
+Example:
+``` text
+Array:  [10, 20, 30, 40, 50]
+Target: 30
+```
+Process:
+``` text
+10 -> Not found
+20 -> Not found
+30 -> Found!
+```
+Algorithm:
+Start from the first element.
+Compare the current element with the target.
+If they are equal, return the position.
+Otherwise, move to the next element.
+Repeat until the value is found or the array ends.
+Time complexity: O(n).
+Python example:
+``` python
+def linear_search(arr, target):
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+
+    return -1
+
+
+numbers = [10, 20, 30, 40, 50]
+print(linear_search(numbers, 30))
+```
+Output:
+``` text
+2
+```
+B. Binary Search
+Binary Search repeatedly divides a sorted collection into halves.
+Example:
+``` text
+Array:  [10, 20, 30, 40, 50, 60, 70]
+Target: 60
+```
+Process:
+Middle element is `40`.
+Since `60 > 40`, search the right half.
+The right half is `[50, 60, 70]`.
+Its middle element is `60`.
+The value is found.
+Algorithm:
+Set `low` to the first index and `high` to the last index.
+Find the middle index.
+If the middle value equals the target, return its index.
+If the target is smaller, search the left half.
+If the target is larger, search the right half.
+Repeat while `low <= high`.
+If the target is not found, return `-1`.
+Python example:
+``` python
+def binary_search(arr, target):
+    low = 0
+    high = len(arr) - 1
+
+    while low <= high:
+        mid = (low + high) // 2
+
+        if arr[mid] == target:
+            return mid
+        elif target < arr[mid]:
+            high = mid - 1
+        else:
+            low = mid + 1
+
+    return -1
+
+
+numbers = [10, 20, 30, 40, 50, 60, 70]
+print(binary_search(numbers, 60))
+```
+Output:
+``` text
+5
+```
+Important: Binary Search requires sorted data.
+Searching complexity
+Algorithm         Best case   Worst case
+---
+Linear Search          O(1)         O(n)
+Binary Search          O(1)     O(log n)
+---
+14. Sorting Algorithms
+Sorting means arranging data in ascending or descending order.
+Example:
+``` text
+Before: [40, 10, 30, 20]
+After:  [10, 20, 30, 40]
+```
+Common sorting algorithms
+---
+Algorithm             Basic idea                            Average time
+---
+Bubble Sort           Compare adjacent                             O(n²)
+elements and swap
+Selection Sort        Select the smallest                          O(n²)
+remaining element
+Insertion Sort        Insert each element                          O(n²)
+into its correct  
+position
+Merge Sort            Divide, sort, and                       O(n log n)
+merge
+Quick Sort            Partition around a                      O(n log n)
+pivot
+Heap Sort             Use a heap to sort                      O(n log n)
+Counting Sort         Count occurrences of                      O(n + k)
+values
+Example: Bubble Sort
+Start with:
+``` text
+[5, 3, 2, 4]
+```
+First pass:
+``` text
+Compare 5 and 3 -> [3, 5, 2, 4]
+Compare 5 and 2 -> [3, 2, 5, 4]
+Compare 5 and 4 -> [3, 2, 4, 5]
+```
+Second pass:
+``` text
+Compare 3 and 2 -> [2, 3, 4, 5]
+```
+Final result:
+``` text
+[2, 3, 4, 5]
+```
+Algorithm:
+Start from the first element.
+Compare two adjacent elements.
+If the first is greater, swap them.
+Move to the next pair.
+Repeat for multiple passes.
+Stop when the list is sorted.
+Python example:
+``` python
+def bubble_sort(arr):
+    n = len(arr)
+
+    for i in range(n):
+        for j in range(0, n - i - 1):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+
+    return arr
+
+
+numbers = [5, 3, 2, 4]
+print(bubble_sort(numbers))
+```
+Output:
+``` text
+[2, 3, 4, 5]
+```
+---
+15. Recursion
+Meaning: Recursion is a programming technique in which a function
+calls itself.
+Real-world example
+Imagine two mirrors facing each other. You see repeated reflections. A
+recursive function also repeats its calls until it reaches a stopping
+condition.
+Factorial example
+``` text
+5! = 5 x 4 x 3 x 2 x 1 = 120
+```
+Python example:
+``` python
+def factorial(n):
+    if n == 0 or n == 1:
+        return 1
+
+    return n * factorial(n - 1)
+
+
+print(factorial(5))
+```
+Output:
+``` text
+120
+```
+How it works
+``` text
+factorial(5)
+    |
+5 * factorial(4)
+    |
+5 * 4 * factorial(3)
+    |
+5 * 4 * 3 * factorial(2)
+    |
+5 * 4 * 3 * 2 * factorial(1)
+    |
+120
+```
+Two important concepts:
+Base Case: The condition that stops recursion.
+Recursive Case: The part where the function calls itself.
+---
+16. Dynamic Programming (DP)
+Meaning: Dynamic Programming solves problems by dividing them into
+smaller overlapping subproblems and storing their results to avoid
+calculating them repeatedly.
+Real-world example
+Suppose you have already calculated your food expenses for a week. When
+calculating monthly expenses, you can reuse that weekly result instead
+of calculating it again.
+Fibonacci series
+``` text
+0, 1, 1, 2, 3, 5, 8, 13, ...
+```
+Each number is the sum of the previous two numbers.
+Python example using tabulation:
+``` python
+def fibonacci(n):
+    dp = [0] * (n + 1)
+
+    if n >= 1:
+        dp[1] = 1
+
+    for i in range(2, n + 1):
+        dp[i] = dp[i - 1] + dp[i - 2]
+
+    return dp[n]
+
+
+print(fibonacci(7))
+```
+Output:
+``` text
+13
+```
+Important DP problems
+Fibonacci.
+0/1 Knapsack.
+Longest Common Subsequence.
+Coin Change.
+Longest Increasing Subsequence.
+---
+17. Greedy Algorithm
+Meaning: A Greedy Algorithm makes the best available local choice at
+each step.
+Real-world example
+Suppose you need to make ₹50 using denominations of ₹20 and ₹10.
+Choosing the largest available denomination first gives:
+``` text
+₹20 + ₹20 + ₹10 = ₹50
+```
+Important: A greedy choice does not always produce the best overall
+answer. It works only when the problem has the required greedy-choice
+property.
+Important greedy algorithms
+Activity Selection.
+Fractional Knapsack.
+Huffman Coding.
+Kruskal's Algorithm.
+Prim's Algorithm.
+---
+PART E: TIME AND SPACE COMPLEXITY
+18. What is Time Complexity?
+Time complexity describes how an algorithm's running time grows as the
+input size increases.
+19. What is Space Complexity?
+Space complexity describes how much memory an algorithm uses as the
+input size increases. In many analyses, we pay special attention to the
+extra memory used by the algorithm.
+Common Big-O notations
+Complexity   Name           Example
+---
+O(1)         Constant       Access an array element by index
+O(log n)     Logarithmic    Binary Search
+O(n)         Linear         Linear Search
+O(n log n)   Linearithmic   Merge Sort
+O(n²)        Quadratic      Bubble Sort
+O(2^n)      Exponential    Basic recursive Fibonacci
+O(n!)        Factorial      Generating all permutations
+Simple explanation
+Imagine you have 100 students:
+O(1): Access a student directly using a known index.
+O(n): Check all students one by one.
+O(log n): Repeatedly divide a sorted list into halves.
+O(n²): Compare every student with every other student using
+nested loops.
+Lower complexity is generally better for large inputs, but actual
+performance also depends on memory, implementation, and constant
+factors.
+---
+PART F: REAL-WORLD APPLICATIONS
+20. Where is DSA used?
+Real-world application                  Data structure or algorithm
+---
+Google Maps                             Graph, Dijkstra's Algorithm
+Browser Back operation                  Stack
+Printer job management                  Queue
+Music playlist                          Linked List
+Search suggestions                      Trie
+Database indexing                       B-Tree / B+ Tree
+Contact lookup                          Hash Table
+Hospital priority system                Heap / Priority Queue
+File explorer                           Tree
+Social networks                         Graph
+Sorting student marks                   Sorting Algorithms
+Searching roll numbers in sorted data   Binary Search
+Network connectivity                    Graph, Disjoint Set
+---
