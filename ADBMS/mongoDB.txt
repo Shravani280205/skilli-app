@@ -1,0 +1,622 @@
+==================================================
+              MONGODB BEGINNER NOTES
+==================================================
+
+1. WHAT IS MONGODB?
+
+MongoDB is a NoSQL database used to store and manage data.
+
+It stores data in the form of documents instead of traditional rows and columns.
+
+Example:
+A company can use MongoDB to store employee details such as:
+- Employee ID
+- Name
+- Age
+- Salary
+- Department
+
+Example of a MongoDB document:
+
+{
+    "id": 1,
+    "name": "Rahul",
+    "age": 25,
+    "salary": 30000,
+    "department": "IT"
+}
+
+Here, data is stored in JSON-like format.
+
+--------------------------------------------------
+2. WHAT IS NoSQL?
+--------------------------------------------------
+
+NoSQL means "Not Only SQL".
+
+It is a type of database that can store data in flexible formats.
+
+MongoDB is one example of a NoSQL database.
+
+--------------------------------------------------
+3. WHAT IS MONGOSH?
+--------------------------------------------------
+
+Mongosh stands for MongoDB Shell.
+
+It is a command-line tool used to communicate with MongoDB.
+
+Using Mongosh, we can:
+- Create databases
+- Create collections
+- Insert documents
+- Find documents
+- Update documents
+- Delete documents
+
+Example:
+
+show dbs
+
+This command displays available databases.
+
+--------------------------------------------------
+4. MONGODB STRUCTURE
+--------------------------------------------------
+
+MongoDB has three important levels:
+
+Database
+   |
+   |---- Collection
+             |
+             |---- Document
+                       |
+                       |---- Fields
+
+Example:
+
+Database: company
+
+Collection: Employee
+
+Document:
+
+{
+    "id": 1,
+    "name": "Rahul",
+    "age": 25
+}
+
+Fields: id, name, age
+
+--------------------------------------------------
+5. SQL VS MONGODB
+--------------------------------------------------
+
+SQL DATABASE             MONGODB
+-------------------------------------------
+Database                 Database
+Table                    Collection
+Row                      Document
+Column                   Field
+Primary Key              _id
+-------------------------------------------
+
+Example:
+
+SQL TABLE:
+
++----+--------+-----+
+| ID | Name   | Age |
++----+--------+-----+
+| 1  | Rahul  | 25  |
+| 2  | Priya  | 22  |
++----+--------+-----+
+
+MONGODB COLLECTION:
+
+{
+    "_id": 1,
+    "name": "Rahul",
+    "age": 25
+}
+
+{
+    "_id": 2,
+    "name": "Priya",
+    "age": 22
+}
+
+--------------------------------------------------
+6. BASIC DATABASE COMMANDS
+--------------------------------------------------
+
+1. Show all databases:
+
+show dbs
+
+2. Create or switch to a database:
+
+use company
+
+Note:
+MongoDB creates the database physically when data is
+first stored in it.
+
+3. Display the current database:
+
+db
+
+4. Create a collection:
+
+db.createCollection("Employee")
+
+5. Show all collections:
+
+show collections
+
+--------------------------------------------------
+7. INSERT DATA (CREATE)
+--------------------------------------------------
+
+insertOne() inserts one document into a collection.
+
+Example:
+
+db.Employee.insertOne({
+    id: 1,
+    name: "Rahul",
+    age: 25,
+    salary: 30000
+})
+
+Output:
+
+{
+    acknowledged: true,
+    insertedId: ObjectId("...")
+}
+
+Explanation:
+
+One employee document is inserted into the Employee
+collection.
+
+--------------------------------------------------
+
+insertMany() inserts multiple documents.
+
+Example:
+
+db.Employee.insertMany([
+    {
+        id: 2,
+        name: "Priya",
+        age: 22,
+        salary: 25000
+    },
+    {
+        id: 3,
+        name: "Amit",
+        age: 28,
+        salary: 40000
+    }
+])
+
+Explanation:
+
+Three documents are now stored in the Employee
+collection, including the earlier Rahul document.
+
+IMPORTANT:
+
+insertOne()  = One document
+insertMany() = Multiple documents
+
+--------------------------------------------------
+8. FIND DATA (READ)
+--------------------------------------------------
+
+1. Display all documents:
+
+db.Employee.find()
+
+2. Display documents in readable format:
+
+db.Employee.find().pretty()
+
+3. Find one document:
+
+db.Employee.findOne()
+
+4. Find employee by name:
+
+db.Employee.find({name: "Rahul"})
+
+5. Find employees whose age is 25:
+
+db.Employee.find({age: 25})
+
+Example output:
+
+{
+    "_id": ObjectId("..."),
+    "id": 1,
+    "name": "Rahul",
+    "age": 25,
+    "salary": 30000
+}
+
+--------------------------------------------------
+9. COMPARISON OPERATORS
+--------------------------------------------------
+
+Comparison operators are used to compare values.
+
+OPERATOR       MEANING
+-------------------------------------------
+$eq            Equal to
+$ne            Not equal to
+$gt            Greater than
+$gte           Greater than or equal to
+$lt            Less than
+$lte           Less than or equal to
+-------------------------------------------
+
+Examples:
+
+1. Salary greater than 25000:
+
+db.Employee.find({salary: {$gt: 25000}})
+
+2. Salary less than 30000:
+
+db.Employee.find({salary: {$lt: 30000}})
+
+3. Age greater than or equal to 25:
+
+db.Employee.find({age: {$gte: 25}})
+
+4. Age not equal to 25:
+
+db.Employee.find({age: {$ne: 25}})
+
+--------------------------------------------------
+10. LOGICAL OPERATORS
+--------------------------------------------------
+
+Logical operators combine multiple conditions.
+
+OPERATOR       MEANING
+-------------------------------------------
+$and           Both conditions must be true
+$or            At least one condition must be true
+$not           Reverses a condition
+$nor           None of the conditions should be true
+-------------------------------------------
+
+Example 1: $and
+
+Find employees whose age is greater than 22
+AND salary is greater than 25000.
+
+db.Employee.find({
+    $and: [
+        {age: {$gt: 22}},
+        {salary: {$gt: 25000}}
+    ]
+})
+
+Example 2: $or
+
+Find employees whose age is 22 OR 25.
+
+db.Employee.find({
+    $or: [
+        {age: 22},
+        {age: 25}
+    ]
+})
+
+--------------------------------------------------
+11. UPDATE DATA
+--------------------------------------------------
+
+updateOne() updates the first matching document.
+
+Example:
+
+db.Employee.updateOne(
+    {name: "Rahul"},
+    {$set: {salary: 35000}}
+)
+
+Explanation:
+
+Rahul's salary changes from 30000 to 35000.
+
+updateMany() updates all matching documents.
+
+Example:
+
+db.Employee.updateMany(
+    {age: {$gte: 25}},
+    {$set: {department: "IT"}}
+)
+
+Explanation:
+
+All employees aged 25 or above get the IT department.
+
+--------------------------------------------------
+12. DELETE DATA
+--------------------------------------------------
+
+deleteOne() deletes the first matching document.
+
+Example:
+
+db.Employee.deleteOne({name: "Rahul"})
+
+Explanation:
+
+Deletes one employee document whose name is Rahul.
+
+deleteMany() deletes all matching documents.
+
+Example:
+
+db.Employee.deleteMany({age: {$lt: 23}})
+
+Explanation:
+
+Deletes all employees whose age is less than 23.
+
+WARNING:
+
+Be careful when using deleteMany().
+
+Always check the matching documents with find()
+before deleting data.
+
+--------------------------------------------------
+13. SORT, LIMIT AND SKIP
+--------------------------------------------------
+
+SORT:
+
+Used to arrange documents.
+
+Ascending order:
+
+db.Employee.find().sort({salary: 1})
+
+Descending order:
+
+db.Employee.find().sort({salary: -1})
+
+Here:
+1  = Ascending order
+-1 = Descending order
+
+LIMIT:
+
+Used to display a limited number of documents.
+
+Example:
+
+db.Employee.find().limit(2)
+
+Displays only 2 documents.
+
+SKIP:
+
+Used to skip a number of documents.
+
+Example:
+
+db.Employee.find().skip(2)
+
+Skips the first 2 documents.
+
+--------------------------------------------------
+14. PROJECTION
+--------------------------------------------------
+
+Projection is used to display only selected fields.
+
+Example:
+
+db.Employee.find(
+    {},
+    {name: 1, salary: 1, _id: 0}
+)
+
+Output:
+
+{
+    "name": "Priya",
+    "salary": 25000
+}
+
+Explanation:
+
+1  = Show the field
+0  = Hide the field
+
+Here, only name and salary are displayed.
+_id is hidden.
+
+--------------------------------------------------
+15. AGGREGATION
+--------------------------------------------------
+
+Aggregation is used to perform calculations on data.
+
+Example 1: Count employees.
+
+db.Employee.aggregate([
+    {$count: "totalEmployees"}
+])
+
+Example output:
+
+{
+    "totalEmployees": 3
+}
+
+Example 2: Calculate average salary.
+
+db.Employee.aggregate([
+    {
+        $group: {
+            _id: null,
+            averageSalary: {$avg: "$salary"}
+        }
+    }
+])
+
+Example 3: Calculate total salary.
+
+db.Employee.aggregate([
+    {
+        $group: {
+            _id: null,
+            totalSalary: {$sum: "$salary"}
+        }
+    }
+])
+
+--------------------------------------------------
+16. DISTINCT
+--------------------------------------------------
+
+distinct() returns unique values from a field.
+
+Example:
+
+db.Employee.distinct("age")
+
+If employee ages are 25, 22, 28 and 25,
+the result will contain:
+
+[25, 22, 28]
+
+--------------------------------------------------
+17. INDEXING
+--------------------------------------------------
+
+An index helps MongoDB find documents faster.
+
+Example:
+
+db.Employee.createIndex({name: 1})
+
+This creates an ascending index on the name field.
+
+To display indexes:
+
+db.Employee.getIndexes()
+
+To delete an index:
+
+db.Employee.dropIndex({name: 1})
+
+--------------------------------------------------
+18. DROP COLLECTION AND DATABASE
+--------------------------------------------------
+
+Delete a collection:
+
+db.Employee.drop()
+
+Delete the current database:
+
+db.dropDatabase()
+
+WARNING:
+
+These commands permanently remove data.
+Use them carefully.
+
+--------------------------------------------------
+19. PRACTICAL EXAMPLE
+--------------------------------------------------
+
+Imagine a company has three employees.
+
+Insert employee details:
+
+db.Employee.insertMany([
+    {
+        id: 1,
+        name: "Rahul",
+        age: 25,
+        salary: 30000
+    },
+    {
+        id: 2,
+        name: "Priya",
+        age: 22,
+        salary: 25000
+    },
+    {
+        id: 3,
+        name: "Amit",
+        age: 28,
+        salary: 40000
+    }
+])
+
+TASK 1: Display all employees.
+
+db.Employee.find()
+
+TASK 2: Find employees earning more than 25000.
+
+db.Employee.find({salary: {$gt: 25000}})
+
+TASK 3: Find employees aged 25 or above.
+
+db.Employee.find({age: {$gte: 25}})
+
+TASK 4: Increase Rahul's salary.
+
+db.Employee.updateOne(
+    {name: "Rahul"},
+    {$set: {salary: 35000}}
+)
+
+TASK 5: Display employees in descending salary order.
+
+db.Employee.find().sort({salary: -1})
+
+TASK 6: Delete Priya's record.
+
+db.Employee.deleteOne({name: "Priya"})
+
+--------------------------------------------------
+20. IMPORTANT POINTS TO REMEMBER
+--------------------------------------------------
+
+1. MongoDB is a NoSQL database.
+2. MongoDB stores data in documents.
+3. Documents are stored inside collections.
+4. Collections are stored inside databases.
+5. Mongosh is used to interact with MongoDB.
+6. insertOne() inserts one document.
+7. insertMany() inserts multiple documents.
+8. find() displays documents.
+9. updateOne() updates one matching document.
+10. updateMany() updates multiple matching documents.
+11. deleteOne() deletes one matching document.
+12. deleteMany() deletes multiple matching documents.
+13. sort() arranges documents.
+14. limit() limits the number of results.
+15. skip() skips documents.
+16. Aggregation performs calculations on data.
+
+==================================================
+                 END OF NOTES
+==================================================
